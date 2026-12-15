@@ -7,23 +7,47 @@
 (function () {
   'use strict';
 
+  // Resolve an in-page anchor without throwing. Fragment ids may start with a
+  // digit or contain selector-special characters (e.g. "#2024-case"), and
+  // querySelector() throws a SyntaxError on those, which used to abort the
+  // whole click handler. Look the id up directly and fall back to a guarded
+  // selector query.
+  function resolveAnchorTarget(href) {
+    const rawId = href.slice(1);
+    let id = rawId;
+    try {
+      id = decodeURIComponent(rawId);
+    } catch (err) {
+      id = rawId;
+    }
+
+    const byId = id ? document.getElementById(id) : null;
+    if (byId) return byId;
+
+    try {
+      return document.querySelector(href);
+    } catch (err) {
+      return null;
+    }
+  }
+
   // 1. Smooth anchor scrolling helper
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
     anchor.addEventListener('click', function (e) {
-      const targetId = this.getAttribute('href');
-      if (targetId && targetId !== '#') {
-        const targetElement = document.querySelector(targetId);
-        if (targetElement) {
-          e.preventDefault();
-          const navHeight = 90;
-          const elementPosition = targetElement.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - navHeight;
+      const href = this.getAttribute('href');
+      if (!href || href === '#') return;
 
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: 'smooth'
-          });
-        }
+      const targetElement = resolveAnchorTarget(href);
+      if (targetElement) {
+        e.preventDefault();
+        const navHeight = 90;
+        const elementPosition = targetElement.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - navHeight;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
       }
     });
   });

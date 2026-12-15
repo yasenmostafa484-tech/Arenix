@@ -31,12 +31,41 @@
     });
   }
 
+  // Only http(s) targets are allowed into an iframe src, so a malformed or
+  // javascript: data-src can never be injected as a navigable document.
+  function toSafePreviewUrl(value) {
+    if (!value) return null;
+    let parsed;
+    try {
+      parsed = new URL(value, window.location.href);
+    } catch (err) {
+      return null;
+    }
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+    return parsed.href;
+  }
+
+  // Every third-party preview frame must stay sandboxed, including any frame
+  // added without the attribute in markup.
+  function ensureSandbox(iframe) {
+    if (!iframe.hasAttribute('sandbox')) {
+      iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups');
+    }
+    if (!iframe.hasAttribute('referrerpolicy')) {
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    }
+  }
+
   function loadProjectPreview(windowEl) {
     const iframe = windowEl.querySelector('.preview-iframe');
     const fallback = windowEl.querySelector('.preview-fallback-cover');
-    const targetUrl = windowEl.getAttribute('data-src');
+    const targetUrl = toSafePreviewUrl(windowEl.getAttribute('data-src'));
 
-    if (!iframe || !targetUrl) return;
+    if (!iframe) return;
+
+    ensureSandbox(iframe);
+
+    if (!targetUrl) return;
 
     // Safety timeout: if iframe doesn't load within 5.5s or is blocked by CSP, keep elegant fallback
     let isLoaded = false;

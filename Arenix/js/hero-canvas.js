@@ -11,14 +11,33 @@
   if (!canvas) return;
 
   const ctx = canvas.getContext('2d');
+  if (!ctx) return;
   let animationFrameId;
   let isVisible = true;
 
   // Check reduced motion preference
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let width = (canvas.width = window.innerWidth);
-  let height = (canvas.height = window.innerHeight);
+  let width = window.innerWidth;
+  let height = window.innerHeight;
+
+  // Size the canvas from its own layout box (CSS keeps it at 100% x 100%) and
+  // apply the device pixel ratio. Running this again on every resize keeps the
+  // drawing bounds current instead of wrapping nodes against stale dimensions.
+  function sizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const nextWidth = Math.max(1, Math.round(rect.width || window.innerWidth));
+    const nextHeight = Math.max(1, Math.round(rect.height || window.innerHeight));
+
+    width = nextWidth;
+    height = nextHeight;
+    canvas.width = Math.round(nextWidth * dpr);
+    canvas.height = Math.round(nextHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  sizeCanvas();
 
   // Mouse & Touch interaction state
   const mouse = {
@@ -168,20 +187,32 @@
     animationFrameId = requestAnimationFrame(render);
   }
 
-  // Handle Resize
-  function handleResize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    canvas.style.width = width + 'px';
-    canvas.style.height = height + 'px';
-    ctx.scale(dpr, dpr);
+  // Keep the canvas matched to its real size. A window resize event alone
+  // misses layout changes (mobile URL bar, orientation, container width) and
+  // can fire before layout settles, so re-measure on the next frame and also
+  // watch the canvas itself with a ResizeObserver.
+  let resizeFrameId = null;
+
+  function scheduleResize() {
+    if (resizeFrameId !== null) return;
+    resizeFrameId = requestAnimationFrame(function () {
+      resizeFrameId = null;
+      sizeCanvas();
+      // Pull nodes back inside the new bounds so they keep wrapping from the edges.
+      for (let i = 0; i < nodes.length; i++) {
+        if (nodes[i].baseX > width || nodes[i].baseX < -40) nodes[i].baseX = Math.random() * width;
+        if (nodes[i].baseY > height || nodes[i].baseY < -40) nodes[i].baseY = Math.random() * height;
+      }
+    });
   }
 
-  window.addEventListener('resize', handleResize, { passive: true });
-  handleResize();
+  if ('ResizeObserver' in window) {
+    const resizeObserver = new ResizeObserver(scheduleResize);
+    resizeObserver.observe(canvas);
+  }
+  window.addEventListener('resize', scheduleResize, { passive: true });
+  window.addEventListener('orientationchange', scheduleResize, { passive: true });
+  scheduleResize();
 
   // Mouse & Touch listeners
   window.addEventListener('mousemove', function (e) {
