@@ -38,6 +38,7 @@
   });
 
   // Scroll reveal: one observer for the page.
+  document.documentElement.classList.add('js-reveal');
   var nodes = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

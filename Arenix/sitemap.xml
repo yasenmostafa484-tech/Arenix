@@ -6,4 +6,10 @@
   <url><loc>https://thearenix.tech/studio.html</loc><priority>0.7</priority></url>
   <url><loc>https://thearenix.tech/process.html</loc><priority>0.7</priority></url>
   <url><loc>https://thearenix.tech/contact.html</loc><priority>0.8</priority></url>
+  <url><loc>https://thearenix.tech/ar/</loc><priority>1.0</priority></url>
+  <url><loc>https://thearenix.tech/ar/work.html</loc><priority>0.9</priority></url>
+  <url><loc>https://thearenix.tech/ar/services.html</loc><priority>0.9</priority></url>
+  <url><loc>https://thearenix.tech/ar/studio.html</loc><priority>0.7</priority></url>
+  <url><loc>https://thearenix.tech/ar/process.html</loc><priority>0.7</priority></url>
+  <url><loc>https://thearenix.tech/ar/contact.html</loc><priority>0.8</priority></url>
 </urlset>

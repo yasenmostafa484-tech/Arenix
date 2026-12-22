@@ -8,9 +8,8 @@
   <meta name="theme-color" content="#030712" />
   <link rel="canonical" href="https://thearenix.tech/services.html" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/css/site.css" />
 </head>
 <body>
@@ -24,6 +23,7 @@
         <a href="/process.html">Process</a>
         <a href="/contact.html">Contact</a>
       </nav>
+      <a class="lang-switch" href="/ar/" hreflang="ar" lang="ar">العربية</a>
       <a class="btn btn--primary header-cta" href="/contact.html">Start a project</a>
       <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
     </div>
@@ -43,7 +43,7 @@
         <div class="split">
           <div>
             <span class="eyebrow">01 — Included</span>
-            <h2 style="margin-top:18px">What every project gets.</h2>
+            <h2 class="mt-2">What every project gets.</h2>
             <p class="lead">No tiers, no feature gates. The same standard whether the site has four pages or twenty.</p>
           </div>
           <div class="stack">
@@ -82,7 +82,7 @@
         <div class="section-head">
           <div>
             <span class="eyebrow">02 — Price</span>
-            <h2 class="reveal" style="margin-top:18px">Quoted per project, before anything starts.</h2>
+            <h2 class="reveal" class="mt-2">Quoted per project, before anything starts.</h2>
           </div>
           <p class="lead">A site with four pages and a site with a full product catalogue are not the same job, so there is no price list. You describe the work, you get one number and one date.</p>
         </div>
@@ -101,7 +101,7 @@
         <div class="section-head">
           <div>
             <span class="eyebrow">03 — Scope</span>
-            <h2 class="reveal" style="margin-top:18px">What ARENIX does not do.</h2>
+            <h2 class="reveal" class="mt-2">What ARENIX does not do.</h2>
           </div>
           <p class="lead">Saying no is part of the offer. If a project needs something outside this list, it will be said at the start rather than discovered at the end.</p>
         </div>
@@ -136,7 +136,7 @@
         <div class="section-head">
           <div>
             <span class="eyebrow">04 — Questions</span>
-            <h2 class="reveal" style="margin-top:18px">Asked before every project.</h2>
+            <h2 class="reveal" class="mt-2">Asked before every project.</h2>
           </div>
         </div>
 
@@ -188,7 +188,7 @@
           <p class="footer-note">An independent web studio. Sites built from scratch for the business they belong to.</p>
         </div>
         <div class="footer-col">
-          <h4>Pages</h4>
+          <h3>Pages</h3>
           <ul>
             <li><a href="/work.html">Work</a></li>
             <li><a href="/services.html">Services</a></li>
@@ -198,7 +198,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Contact</h4>
+          <h3>Contact</h3>
           <ul>
             <li><a href="mailto:hello@thearenix.tech">hello@thearenix.tech</a></li>
             <li><a href="https://wa.me/201500347497" rel="noopener" target="_blank">WhatsApp +20 150 034 7497</a></li>

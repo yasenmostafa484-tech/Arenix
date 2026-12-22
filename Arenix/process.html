@@ -8,9 +8,8 @@
   <meta name="theme-color" content="#030712" />
   <link rel="canonical" href="https://thearenix.tech/process.html" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/css/site.css" />
 </head>
 <body>
@@ -24,6 +23,7 @@
         <a href="/process.html">Process</a>
         <a href="/contact.html">Contact</a>
       </nav>
+      <a class="lang-switch" href="/ar/" hreflang="ar" lang="ar">العربية</a>
       <a class="btn btn--primary header-cta" href="/contact.html">Start a project</a>
       <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
     </div>
@@ -70,8 +70,8 @@
         <div class="split">
           <div>
             <span class="eyebrow">What you bring</span>
-            <h2 style="margin-top:18px">Three things make the week possible.</h2>
-            <p class="lead" style="margin-top:16px">Everything else is part of the build. These three are the only things that cannot be done from this side.</p>
+            <h2 class="mt-2">Three things make the week possible.</h2>
+            <p class="lead" class="mt-2">Everything else is part of the build. These three are the only things that cannot be done from this side.</p>
           </div>
           <div class="stack">
             <div class="feature">
@@ -99,7 +99,7 @@
         <div class="section-head">
           <div>
             <span class="eyebrow">After launch</span>
-            <h2 class="reveal" style="margin-top:18px">The site does not stop being yours.</h2>
+            <h2 class="reveal" class="mt-2">The site does not stop being yours.</h2>
           </div>
           <p class="lead">Handover includes the repository, the domain in your name, and a note explaining where the text, images and settings live. Any developer can pick it up. ARENIX staying involved is optional, not required.</p>
         </div>
@@ -136,7 +136,7 @@
           <p class="footer-note">An independent web studio. Sites built from scratch for the business they belong to.</p>
         </div>
         <div class="footer-col">
-          <h4>Pages</h4>
+          <h3>Pages</h3>
           <ul>
             <li><a href="/work.html">Work</a></li>
             <li><a href="/services.html">Services</a></li>
@@ -146,7 +146,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Contact</h4>
+          <h3>Contact</h3>
           <ul>
             <li><a href="mailto:hello@thearenix.tech">hello@thearenix.tech</a></li>
             <li><a href="https://wa.me/201500347497" rel="noopener" target="_blank">WhatsApp +20 150 034 7497</a></li>

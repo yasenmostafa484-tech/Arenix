@@ -8,9 +8,8 @@
   <meta name="theme-color" content="#030712" />
   <link rel="canonical" href="https://thearenix.tech/studio.html" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/css/site.css" />
 </head>
 <body>
@@ -24,6 +23,7 @@
         <a href="/process.html">Process</a>
         <a href="/contact.html">Contact</a>
       </nav>
+      <a class="lang-switch" href="/ar/" hreflang="ar" lang="ar">العربية</a>
       <a class="btn btn--primary header-cta" href="/contact.html">Start a project</a>
       <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
     </div>
@@ -43,7 +43,7 @@
         <div class="split">
           <div>
             <span class="eyebrow">01 — Who</span>
-            <h2 style="margin-top:18px">A studio of one, on purpose.</h2>
+            <h2 class="mt-2">A studio of one, on purpose.</h2>
           </div>
           <div class="stack">
             <p class="lead">ARENIX started as a way to build sites the way they should be built: from scratch, for one business at a time, without a template standing between the idea and the page.</p>
@@ -70,7 +70,7 @@
         <div class="section-head">
           <div>
             <span class="eyebrow">02 — How</span>
-            <h2 class="reveal" style="margin-top:18px">Four things this studio believes.</h2>
+            <h2 class="reveal" class="mt-2">Four things this studio believes.</h2>
           </div>
           <p class="lead">These are the rules the work is held to. They are also the reason a project can be quoted with a straight number.</p>
         </div>
@@ -105,9 +105,9 @@
         <div class="split">
           <div>
             <span class="eyebrow">03 — Check</span>
-            <h2 style="margin-top:18px">Don't take the words for it.</h2>
-            <p class="lead" style="margin-top:16px">The five concept builds are open. Open one on your phone, use it, and see whether the standard described here is real.</p>
-            <div class="hero-actions" style="margin-top:24px">
+            <h2 class="mt-2">Don't take the words for it.</h2>
+            <p class="lead" class="mt-2">The five concept builds are open. Open one on your phone, use it, and see whether the standard described here is real.</p>
+            <div class="hero-actions" class="mt-3">
               <a class="btn btn--ghost" href="/work.html">See the builds</a>
             </div>
           </div>
@@ -145,7 +145,7 @@
           <p class="footer-note">An independent web studio. Sites built from scratch for the business they belong to.</p>
         </div>
         <div class="footer-col">
-          <h4>Pages</h4>
+          <h3>Pages</h3>
           <ul>
             <li><a href="/work.html">Work</a></li>
             <li><a href="/services.html">Services</a></li>
@@ -155,7 +155,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Contact</h4>
+          <h3>Contact</h3>
           <ul>
             <li><a href="mailto:hello@thearenix.tech">hello@thearenix.tech</a></li>
             <li><a href="https://wa.me/201500347497" rel="noopener" target="_blank">WhatsApp +20 150 034 7497</a></li>
